@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "Customer Management API",
+    "description": "CRUD operations for Customer Management System",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Create Customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.environment.set('customerId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"firstName\\\": \\\"John\\\",\\n  \\\"lastName\\\": \\\"Doe\\\",\\n  \\\"age\\\": 30,\\n  \\\"gender\\\": \\\"male\\\",\\n  \\\"mobileNumber\\\": \\\"9876543210\\\",\\n  \\\"email\\\": \\\"john@example.com\\\"\\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/customers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Customers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/customers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Customer by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/customers/{{customerId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Customer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"firstName\\\": \\\"Jonathan\\\",\\n  \\\"lastName\\\": \\\"Doe\\\",\\n  \\\"age\\\": 31,\\n  \\\"gender\\\": \\\"male\\\",\\n  \\\"mobileNumber\\\": \\\"9876543210\\\",\\n  \\\"email\\\": \\\"john@example.com\\\"\\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/customers/{{customerId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Customer",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/customers/{{customerId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Validation Test - Invalid Age",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"firstName\\\": \\\"Jane\\\",\\n  \\\"lastName\\\": \\\"Smith\\\",\\n  \\\"age\\\": 15,\\n  \\\"gender\\\": \\\"female\\\",\\n  \\\"mobileNumber\\\": \\\"9876543211\\\",\\n  \\\"email\\\": \\\"jane@example.com\\\"\\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/customers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Validation Test - Invalid Mobile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"firstName\\\": \\\"Jane\\\",\\n  \\\"lastName\\\": \\\"Smith\\\",\\n  \\\"age\\\": 28,\\n  \\\"gender\\\": \\\"female\\\",\\n  \\\"mobileNumber\\\": \\\"123\\\",\\n  \\\"email\\\": \\\"jane@example.com\\\"\\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/customers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Validation Test - Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"firstName\\\": \\\"Jane\\\",\\n  \\\"lastName\\\": \\\"Smith\\\",\\n  \\\"age\\\": 28,\\n  \\\"gender\\\": \\\"female\\\",\\n  \\\"mobileNumber\\\": \\\"9876543211\\\",\\n  \\\"email\\\": \\\"invalid-email\\\"\\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/customers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:1234/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "customerId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
